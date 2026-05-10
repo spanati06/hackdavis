@@ -1,0 +1,205 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Design Tokens ──────────────────────────────────────── */
+:root {
+  /* Primary palette */
+  --rose-50:  #fdf2ef;
+  --rose-500: #c9624a;
+  --rose-700: #8b3e2a;
+
+  /* Warm neutrals */
+  --warm-50:  #fdf8f4;
+  --warm-100: #f5ede6;
+  --warm-200: #ede0d8;
+  --warm-900: #2d1f17;
+
+  /* Sage */
+  --sage-500: #6b8f71;
+
+  /* Shadows */
+  --shadow-warm:    0 4px 16px rgba(45, 31, 23, 0.08);
+  --shadow-warm-lg: 0 8px 32px rgba(45, 31, 23, 0.12);
+
+  /* Border radius */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+}
+
+/* ── Base ────────────────────────────────────────────────── */
+html {
+  -webkit-tap-highlight-color: transparent;
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100dvh;
+}
+
+/* ── Typography ──────────────────────────────────────────── */
+h1, h2, h3, .font-display {
+  font-family: var(--font-serif);
+}
+
+/* ── Layout ──────────────────────────────────────────────── */
+.page-container {
+  @apply max-w-sm mx-auto min-h-dvh flex flex-col;
+}
+
+.page-content {
+  @apply flex-1 overflow-y-auto pb-24;
+}
+
+/* ── Components ──────────────────────────────────────────── */
+@layer components {
+  .card {
+    @apply bg-white rounded-2xl border border-warm-200 shadow-warm-sm;
+  }
+
+  .card-section {
+    @apply px-4 py-4;
+  }
+
+  .btn-primary {
+    @apply bg-rose-500 text-white font-medium rounded-xl px-5 py-3
+           hover:bg-rose-700 active:scale-95 transition-all duration-150
+           disabled:opacity-50 disabled:cursor-not-allowed
+           focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-500;
+  }
+
+  .btn-secondary {
+    @apply bg-white text-rose-600 font-medium rounded-xl px-5 py-3
+           border border-rose-200 hover:bg-rose-50 active:scale-95
+           transition-all duration-150
+           focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-300;
+  }
+
+  .btn-sage {
+    @apply bg-sage-500 text-white font-medium rounded-xl px-5 py-3
+           hover:bg-sage-600 active:scale-95 transition-all duration-150;
+  }
+
+  .form-label {
+    @apply block text-sm font-medium text-warm-700 mb-1.5;
+  }
+
+  .form-input {
+    @apply w-full px-3.5 py-2.5 rounded-xl border border-warm-200 bg-white
+           text-warm-900 text-sm placeholder-warm-400
+           focus:outline-none focus:ring-2 focus:ring-rose-300 focus:border-rose-300
+           transition-colors;
+  }
+
+  .form-select {
+    @apply form-input appearance-none cursor-pointer;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%239e8278' d='M6 8L0 0h12z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 14px center;
+    padding-right: 36px;
+  }
+
+  .badge {
+    @apply inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-medium;
+  }
+
+  .badge-rose    { @apply bg-rose-100 text-rose-700; }
+  .badge-sage    { @apply bg-sage-100 text-sage-700; }
+  .badge-amber   { @apply bg-amber-100 text-amber-700; }
+  .badge-red     { @apply bg-red-100 text-red-700; }
+  .badge-neutral { @apply bg-warm-100 text-warm-600; }
+
+  .stat-card {
+    @apply card p-4 text-center;
+  }
+
+  .stat-number {
+    @apply font-serif text-3xl text-rose-700 leading-none;
+  }
+
+  .stat-label {
+    @apply text-xs text-warm-500 mt-1;
+  }
+
+  .section-title {
+    @apply font-serif text-xl text-warm-900 mb-3;
+  }
+
+  .item-row {
+    @apply flex items-center gap-3 py-3 border-b border-warm-100 last:border-0;
+  }
+
+  .item-icon {
+    @apply w-10 h-10 rounded-xl flex items-center justify-center text-lg flex-shrink-0;
+  }
+
+  .alert {
+    @apply flex items-start gap-2.5 px-3.5 py-3 rounded-xl text-sm;
+  }
+
+  .alert-warn    { @apply bg-amber-50 border border-amber-200 text-amber-800; }
+  .alert-success { @apply bg-sage-50 border border-sage-200 text-sage-800; }
+  .alert-danger  { @apply bg-red-50 border border-red-200 text-red-800; }
+  .alert-info    { @apply bg-blue-50 border border-blue-200 text-blue-800; }
+
+  .progress-bar {
+    @apply h-1.5 rounded-full bg-warm-100 overflow-hidden;
+  }
+
+  .progress-fill {
+    @apply h-full rounded-full transition-all duration-700 ease-out;
+  }
+
+  .nav-item {
+    @apply flex-1 flex flex-col items-center gap-1 py-2.5 text-warm-400
+           hover:text-rose-500 transition-colors cursor-pointer border-none bg-transparent
+           font-sans;
+  }
+
+  .nav-item.active { @apply text-rose-500; }
+}
+
+/* ── Animations ──────────────────────────────────────────── */
+.animate-stagger > * {
+  opacity: 0;
+  animation: fadeUp 0.35s ease forwards;
+}
+.animate-stagger > *:nth-child(1) { animation-delay: 0ms; }
+.animate-stagger > *:nth-child(2) { animation-delay: 60ms; }
+.animate-stagger > *:nth-child(3) { animation-delay: 120ms; }
+.animate-stagger > *:nth-child(4) { animation-delay: 180ms; }
+.animate-stagger > *:nth-child(5) { animation-delay: 240ms; }
+.animate-stagger > *:nth-child(6) { animation-delay: 300ms; }
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Scrollbar ───────────────────────────────────────────── */
+::-webkit-scrollbar       { width: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--warm-200); border-radius: 2px; }
+
+/* ── Hide horizontal scrollbar for filter chips ─────────── */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar { display: none; }
+
+/* ── Safe area insets (iPhone notch) ─────────────────────── */
+.safe-bottom { padding-bottom: env(safe-area-inset-bottom); }
+.safe-top    { padding-top: env(safe-area-inset-top); }
+
+/* ── Print / PDF export ──────────────────────────────────── */
+@media print {
+  body { background: white; }
+  .page-container { max-width: 100%; }
+  .page-content { padding-bottom: 0; overflow: visible; }
+  nav, button, .print\:hidden { display: none !important; }
+  .card { box-shadow: none; border: 1px solid #ddd; }
+  @page { margin: 1.5cm; }
+}
